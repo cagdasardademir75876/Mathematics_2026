@@ -1,23 +1,49 @@
 ## Question
 
-For $A=(1,0,2)$, $B=(2,1,0)$, and $C=(0,3,1)$, construct two in-plane vectors, find a vector perpendicular to both, and check it with dot products.
+Given $A=(1,0,2)$, $B=(2,1,0)$, and $C=(0,3,1)$. Construct two vectors lying in the plane, find a vector perpendicular to both, and check the perpendicularity using dot products.
 
 ## Solution
 
-Two vectors in the plane are
+We form two non-collinear displacement vectors anchored at $A$
+that lie inside the plane $ABC$, and take their cross product
+to obtain a normal vector $\mathbf{n}$.
 
-$$\overrightarrow{AB}=(1,1,-2),\qquad \overrightarrow{AC}=(-1,3,-1).$$
+### 1. Two Vectors Lying in the Plane
 
-Their cross product is
+$$
+\overrightarrow{AB} = B - A = (2 - 1,\; 1 - 0,\; 0 - 2) = (1, 1, -2)
+$$
 
-$$\overrightarrow{AB}\times\overrightarrow{AC}=(5,3,4).$$
+$$
+\overrightarrow{AC} = C - A = (0 - 1,\; 3 - 0,\; 1 - 2) = (-1, 3, -1)
+$$
 
-Thus $n=(5,3,4)$ is a normal vector to the plane through the three points.
+### 2. Finding a Perpendicular (Normal) Vector $\mathbf{n}$
 
-The requested dot-product checks are
+Compute $\mathbf{n} = \overrightarrow{AB} \times \overrightarrow{AC}$:
 
-$$n\cdot\overrightarrow{AB}=5+3-8=0,$$
+$$
+\mathbf{n} = \left| \begin{matrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 1 & 1 & -2 \\ -1 & 3 & -1 \end{matrix} \right|
+= \bigl(1(-1) - (-2)(3),\; (-2)(-1) - 1(-1),\; 1(3) - 1(-1)\bigr)
+$$
 
-$$n\cdot\overrightarrow{AC}=-5+9-4=0.$$
+$$
+\mathbf{n} = (-1 + 6,\; 2 + 1,\; 3 + 1) = (5, 3, 4)
+$$
 
-Both in-plane directions are perpendicular to $n$, which verifies that $n$ is a normal vector.
+### 3. Checking Perpendicularity Using Dot Products
+
+- **With $\overrightarrow{AB} = (1, 1, -2)$:**
+
+$$
+\mathbf{n} \cdot \overrightarrow{AB} = 5(1) + 3(1) + 4(-2) = 5 + 3 - 8 = 0
+$$
+
+- **With $\overrightarrow{AC} = (-1, 3, -1)$:**
+
+$$
+\mathbf{n} \cdot \overrightarrow{AC} = 5(-1) + 3(3) + 4(-1) = -5 + 9 - 4 = 0
+$$
+
+Both dot products equal $0$, confirming that $\mathbf{n} = (5, 3, 4)$
+is perpendicular to both vectors and therefore normal to the plane $ABC$.
